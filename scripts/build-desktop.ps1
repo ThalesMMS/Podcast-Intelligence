@@ -37,7 +37,8 @@ finally {
 
 Push-Location (Join-Path $Root "frontend")
 try {
-  npm install --no-audit --no-fund
+  npm ci --no-audit --no-fund
+  if ($LASTEXITCODE -ne 0) { throw "npm ci failed" }
   npm run tauri build -- --target $Target
 }
 finally {

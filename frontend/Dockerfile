@@ -4,9 +4,8 @@ ARG VITE_API_URL=http://localhost:8000
 ARG VITE_MCP_URL=http://localhost:8001/mcp
 ENV VITE_API_URL=${VITE_API_URL} \
     VITE_MCP_URL=${VITE_MCP_URL}
-COPY package.json ./
-COPY vendor ./vendor
-RUN npm install --no-audit --no-fund
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build
 

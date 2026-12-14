@@ -173,11 +173,9 @@ Python package version.
 
 ## Reproducibility notes
 
-- Python and JavaScript dependency files are present, but a new lock refresh
-  could not be generated in the conversion environment because external package
-  registries were unavailable.
-- CI uses `uv sync` and `npm install`; refresh and commit `uv.lock` plus a new
-  `package-lock.json` on a connected trusted machine before a controlled release.
+- Desktop builds and the frontend Docker image use `npm ci` to install the
+  versions in `frontend/package-lock.json`. Commit dependency changes with
+  their updated lockfiles and run `npm audit` from `frontend` before release.
 - FFmpeg release tag and computed file hashes are recorded per build.
-- Native installer bytes may still vary because of signing timestamps, platform
-  tooling, and upstream package resolution until dependency locks are refreshed.
+- Native installer bytes may still vary because of signing timestamps and
+  platform tooling.

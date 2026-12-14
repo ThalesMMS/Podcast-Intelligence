@@ -40,6 +40,6 @@ if [[ "$TARGET" == *windows* ]]; then suffix=".exe"; fi
 )
 (
   cd "$ROOT_DIR/frontend"
-  npm install --no-audit --no-fund
+  npm ci --no-audit --no-fund
   npm run tauri build -- --target "$TARGET"
 )
